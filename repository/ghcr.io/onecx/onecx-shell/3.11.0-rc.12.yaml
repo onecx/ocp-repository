@@ -1,0 +1,52 @@
+apiVersion: v1
+organization: onecx
+product: onecx-shell
+version: 3.11.0-rc.12
+createdAt: "2026-11-30T20:19:43Z"
+revision: af1d4b7ca7b4e9df5cdced25d90c23e82a927dcd
+buildVersion: 3.11.0-rc.12
+helm: oci://ghcr.io/onecx/charts/onecx-shell:3.11.0-rc.12
+digest: sha256:85aecebdbe4ca99bcb8f24e30797b28041004835ac3d51c4feaf80a4415b0025
+applications:
+    onecx-shell-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-shell-bff:1.19.0-rc.2
+        version: 1.19.0-rc.2
+        digest: sha256:390d647d1b6c8953181122849d66164830d6feeb2f9f3b58b67d2742861453b3
+        images:
+            - image: ghcr.io/onecx/onecx-shell-bff:1.19.0-rc.2
+              digest: sha256:fd95bddbcd42fa01105ba0d5614f6e2c568247d54b89f4a458e9b25ebd6711b7
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-20T16:18:37Z"
+              revision: 1802b7ad5de4bd001214a2d040112156528d4783
+              buildVersion: 1.19.0-rc.2
+              source: https://github.com/onecx/onecx-shell-bff
+            - image: ghcr.io/onecx/onecx-shell-bff:1.19.0-rc.2-native
+              digest: sha256:a7f63a12c9757b23962b02b861ee02fcb21fb4f0945c9c2dc71cbfb4e77ad983
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+    onecx-shell-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-shell-ui:3.13.0-rc.11
+        version: 3.13.0-rc.11
+        digest: sha256:a1a100d6466f0e438574a3dd4acbb161491887cb6c1a71c7fe73dbe8d63a922d
+        images:
+            - image: ghcr.io/onecx/onecx-shell-ui:3.13.0-rc.11
+              digest: sha256:e9137ba511f9e74ab8e4c428fde617d06bf3ea172d1983985b7aea98202e10fe
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-30T20:17:42Z"
+              revision: 7dc7cb721de36325c0823526045ad321f5203dfa
+              buildVersion: 3.13.0-rc.11
+              source: https://github.com/onecx/onecx-shell-ui
