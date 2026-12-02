@@ -1,0 +1,89 @@
+apiVersion: v1
+organization: onecx
+product: onecx-theme
+version: 1.15.0-rc.22
+createdAt: "2026-12-02T10:02:53Z"
+revision: e90cf633d515f0b63bcfa35476795e69cd68a7e2
+buildVersion: 1.15.0-rc.22
+helm: oci://ghcr.io/onecx/charts/onecx-theme:1.15.0-rc.22
+digest: sha256:860bdd7930b4d4efb2eccd0f36e0355c39cc0e318fa7ac144ab102e68ce9a5a1
+applications:
+    onecx-theme-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-theme-bff:1.14.0-rc.6
+        version: 1.14.0-rc.6
+        digest: sha256:63fb1cac4e669af4d3fc4d7374c13ef2446a441138a92bac7a89bf279800ad93
+        images:
+            - image: ghcr.io/onecx/onecx-theme-bff:1.14.0-rc.6
+              digest: sha256:0f45e8bcd438a5870f8aa9b6c7aa8a1971ceac09fc8c53eb3b1c8a9c58fe75be
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-18T19:21:16Z"
+              revision: 53e0108b3148382d73d6c070890cc26df6f2bffa
+              buildVersion: 1.14.0-rc.6
+              source: https://github.com/onecx/onecx-theme-bff
+            - image: ghcr.io/onecx/onecx-theme-bff:1.14.0-rc.6-native
+              digest: sha256:e8cd0682de4730893a9f92b76f7f6e4ae91ef9b3257ca76a02d9f5e4a0b54477
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+    onecx-theme-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-theme-svc:1.15.0-rc.9
+        version: 1.15.0-rc.9
+        digest: sha256:2e4c41912117fe8a069ae8470c3ba2cea85a73c8f709082805458a1ff67eb644
+        images:
+            - image: ghcr.io/onecx/onecx-theme-svc:1.15.0-rc.9
+              digest: sha256:6110b91642657181287541f7c659445820e8c710bfca35fd74e0e24420c414ef
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-02T09:47:42Z"
+              revision: 76cb3c7f51faeec010589a386ee660d0e944976b
+              buildVersion: 1.15.0-rc.9
+              source: https://github.com/onecx/onecx-theme-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-theme-svc:1.15.0-rc.9-native
+              digest: sha256:1a7da58dfb73ffb008cf3a0a81e9aaea754332377c845426c6951798c5e1da9a
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-02T10:01:07Z"
+              revision: 76cb3c7f51faeec010589a386ee660d0e944976b
+              buildVersion: 1.15.0-rc.9
+              source: https://github.com/onecx/onecx-theme-svc
+    onecx-theme-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-theme-ui:1.14.0-rc.10
+        version: 1.14.0-rc.10
+        digest: sha256:9ad026c7157cb82c1584f7bee84e92dbe15a82dbd8cae147171af1238f67db2c
+        images:
+            - image: ghcr.io/onecx/onecx-theme-ui:1.14.0-rc.10
+              digest: sha256:db2a1ceb879dc59ba4007649a53810186672ae2353dbc282ee360fad8ca52789
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-01T11:50:23Z"
+              revision: d894227b0cb3927e258c99a5eda978063775c77a
+              buildVersion: 1.14.0-rc.10
+              source: https://github.com/onecx/onecx-theme-ui

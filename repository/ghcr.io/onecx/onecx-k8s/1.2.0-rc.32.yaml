@@ -1,0 +1,47 @@
+apiVersion: v1
+organization: onecx
+product: onecx-k8s
+version: 1.2.0-rc.32
+createdAt: "2026-12-02T14:07:55Z"
+revision: ed50f6176a9a1e3ef930d2d9485fe3521d56ce20
+buildVersion: 1.2.0-rc.32
+helm: oci://ghcr.io/onecx/charts/onecx-k8s:1.2.0-rc.32
+digest: sha256:2ad9b889996625422ae5fee8862a706f1bafaad7f0aa43a2c51729b945fa54b0
+applications:
+    onecx-k8s-crds:
+        helm: oci://ghcr.io/onecx/charts/onecx-k8s-crds:1.4.0-rc.1
+        version: 1.4.0-rc.1
+        digest: sha256:5f0fe7de83fdfbc25a31550058f1f74ed29a82be89964034225540b68264d38c
+    onecx-k8s-db-postgresql-operator:
+        helm: oci://ghcr.io/onecx/charts/onecx-k8s-db-postgresql-operator:1.2.0-rc.31
+        version: 1.2.0-rc.31
+        digest: sha256:95d48e10457cfdef03ecbb599f772b5881412685c3a2c5521b3b6bd301538561
+        images:
+            - image: ghcr.io/onecx/onecx-k8s-db-postgresql-operator:1.2.0-rc.31
+              digest: sha256:65f93160b886ff10268bb23206c796d68f25aca5fb845858c665d8facbaa090e
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-18T15:43:03Z"
+              revision: 24a072a255679f4dc58f742c78782bd11e5b66b2
+              buildVersion: 1.2.0-rc.31
+              source: https://github.com/onecx/onecx-k8s-db-postgresql-operator
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-k8s-db-postgresql-operator:1.2.0-rc.31-native
+              digest: sha256:e34013bc9f5af3b813af42a43864369fe7e57e86c49406a6914a297f4a1269e3
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers

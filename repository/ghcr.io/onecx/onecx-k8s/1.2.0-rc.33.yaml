@@ -1,0 +1,51 @@
+apiVersion: v1
+organization: onecx
+product: onecx-k8s
+version: 1.2.0-rc.33
+createdAt: "2026-12-02T15:01:38Z"
+revision: fd030b5739ebd887f624f596b3d8b9d7b6e872eb
+buildVersion: 1.2.0-rc.33
+helm: oci://ghcr.io/onecx/charts/onecx-k8s:1.2.0-rc.33
+digest: sha256:12ce9d0b0ee119a6711b57dcb85ef532f47a7d866528b146d4ffe0d1b9b4385b
+applications:
+    onecx-k8s-crds:
+        helm: oci://ghcr.io/onecx/charts/onecx-k8s-crds:1.4.0-rc.1
+        version: 1.4.0-rc.1
+        digest: sha256:5f0fe7de83fdfbc25a31550058f1f74ed29a82be89964034225540b68264d38c
+    onecx-k8s-db-postgresql-operator:
+        helm: oci://ghcr.io/onecx/charts/onecx-k8s-db-postgresql-operator:1.2.0-rc.34
+        version: 1.2.0-rc.34
+        digest: sha256:1a1aafe7b44d151a14c0594647194dbfdeb58f1e91c0be28274919b086dd427d
+        images:
+            - image: ghcr.io/onecx/onecx-k8s-db-postgresql-operator:1.2.0-rc.34
+              digest: sha256:446fa84db61c8b157319b0927bcf88fd1fedfc430dec8aa3f7ab1a8aaa6bb411
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-02T14:49:34Z"
+              revision: e8084d6a5539f89d3e0c84c09c070438e5e7c529
+              buildVersion: 1.2.0-rc.34
+              source: https://github.com/onecx/onecx-k8s-db-postgresql-operator
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-k8s-db-postgresql-operator:1.2.0-rc.34-native
+              digest: sha256:8501a6bb4706240bb0582a0ec4db55b42cfebf2a4a4b36e9cd5bf669a48f929c
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-02T15:00:16Z"
+              revision: e8084d6a5539f89d3e0c84c09c070438e5e7c529
+              buildVersion: 1.2.0-rc.34
+              source: https://github.com/onecx/onecx-k8s-db-postgresql-operator

@@ -1,0 +1,97 @@
+apiVersion: v1
+organization: onecx
+product: onecx-chat
+version: 0.0.0-rc.235
+createdAt: "2026-12-02T12:46:58Z"
+revision: 0525317091a5add1e1ccd0a0400bb3751dcfa75a
+buildVersion: 0.0.0-rc.235
+helm: oci://ghcr.io/onecx/charts/onecx-chat:0.0.0-rc.235
+digest: sha256:05ee64495514858824bfd3bee158aa31dc0a2de54e049b83917d77db36d5fd6e
+applications:
+    onecx-chat-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-chat-bff:0.0.0-rc.72
+        version: 0.0.0-rc.72
+        digest: sha256:84f9bb2ecdbdaacb0e3cd11f270bae87fa1cfa4a76f4f6e3af51a0e98026893c
+        images:
+            - image: ghcr.io/onecx/onecx-chat-bff:0.0.0-rc.72
+              digest: sha256:75167e728426ab55c5104503c9415dbc8e8f8a3ad7a7aa765afaedd472fd0dba
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-20T16:42:27Z"
+              revision: 8b95e96c0f716d8bd3d28e6b9ef1b83fd4e71a40
+              buildVersion: 0.0.0-rc.72
+              source: https://github.com/onecx/onecx-chat-bff
+            - image: ghcr.io/onecx/onecx-chat-bff:0.0.0-rc.72-native
+              digest: sha256:d69176457ace1cddd7efe211de348a0877b60bf5e04510e332ad18e91b07b860
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+    onecx-chat-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-chat-svc:0.0.0-rc.80
+        version: 0.0.0-rc.80
+        digest: sha256:be7036d4cfdb318899fa488bb158ad92515423bf40d0b2fd5daec7df4b3f7482
+        images:
+            - image: ghcr.io/onecx/onecx-chat-svc:0.0.0-rc.80-native
+              digest: sha256:0cec0ec8ad76a37e9dc0d5f8cb79e782dbd88e6fb017bbb2de105b4323d093b9
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+            - image: ghcr.io/onecx/onecx-chat-svc:0.0.0-rc.80
+              digest: sha256:173adf2d4f1dc9247bac6b674f286db707b0d30750596a318d5c9b79f923e31f
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-18T15:42:04Z"
+              revision: 9c3d605547d9a5f121a70e220b668f988416559a
+              buildVersion: 0.0.0-rc.80
+              source: https://github.com/onecx/onecx-chat-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+    onecx-chat-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-chat-ui:0.0.0-rc.111
+        version: 0.0.0-rc.111
+        digest: sha256:dcb7f14cbd2aacff4786bf9c712f025e1bb1caf45e834ea13c3e9a85d1784171
+        images:
+            - image: ghcr.io/onecx/onecx-chat-ui:0.0.0-rc.111
+              digest: sha256:b0e079e2b93c122789c28a2710db7b34a2aaaaaa2acface0ef4d88df2ee67061
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-02T12:37:20Z"
+              revision: 2cfb297614f132def3b9d2936f76802b1487de00
+              buildVersion: 0.0.0-rc.111
+              source: https://github.com/onecx/onecx-chat-ui
+    onecx-pipecat:
+        helm: oci://ghcr.io/onecx/charts/onecx-pipecat:0.0.0-rc.50
+        version: 0.0.0-rc.50
+        digest: sha256:fece635656fddd6879894b337030ee4aafa15816fc3e463e2a61d68d1b681ac1
+        images:
+            - image: ghcr.io/onecx/onecx-pipecat:0.0.0-rc.50
+              digest: sha256:6649341472e15cebfa12efd113a3f70999046299bfa3418dc6b2820507eb41d3
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+              key: containers
