@@ -1,0 +1,93 @@
+apiVersion: v1
+organization: onecx
+product: onecx-document
+version: 0.0.0-rc.139
+createdAt: "2026-12-03T17:08:26Z"
+revision: 1b362d13d8ba880084a5897e416d79fd504fe5bb
+buildVersion: 0.0.0-rc.139
+helm: oci://ghcr.io/onecx/charts/onecx-document:0.0.0-rc.139
+digest: sha256:2675b3709d7b31927808ffc1a9651c4bccfda515fb0998f50ee710d59b49ed88
+applications:
+    onecx-document-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-document-bff:0.0.0-rc.52
+        version: 0.0.0-rc.52
+        digest: sha256:a6c51bb249b5b252dfc12325b3e1d011bccde3713508553c12ec6cd65cccaa2b
+        images:
+            - image: ghcr.io/onecx/onecx-document-bff:0.0.0-rc.52
+              digest: sha256:aa28c2a95bffd750be525a4f56a1860a6f4bfb01115d812a79c3f647069a87b7
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:54:32Z"
+              revision: d2828cb0189eb305c5de96c495a55eb23904a684
+              buildVersion: 0.0.0-rc.52
+              source: https://github.com/onecx/onecx-document-bff
+            - image: ghcr.io/onecx/onecx-document-bff:0.0.0-rc.52-native
+              digest: sha256:a69d2a235e2946cba151c3e929fcd77edfe42519ebda4057e2e5dc0d759b4f92
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-03T17:07:09Z"
+              revision: d2828cb0189eb305c5de96c495a55eb23904a684
+              buildVersion: 0.0.0-rc.52
+              source: https://github.com/onecx/onecx-document-bff
+    onecx-document-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-document-svc:0.0.0-rc.55
+        version: 0.0.0-rc.55
+        digest: sha256:e31497339ac3c23922e685b93d092c9e195c8db6b7f51cdd39f7e2f1d9771af2
+        images:
+            - image: ghcr.io/onecx/onecx-document-svc:0.0.0-rc.55-native
+              digest: sha256:31775c54f6ab7bde7f8dce89c8dff68c6c9e60363f2b492ea311c65576505ee8
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:39:33Z"
+              revision: 36a390dacd40bcd1aecffedda3928a4cff50d4de
+              buildVersion: 0.0.0-rc.55
+              source: https://github.com/onecx/onecx-document-svc
+            - image: ghcr.io/onecx/onecx-document-svc:0.0.0-rc.55
+              digest: sha256:c723c75c7b91675c98cb586e6fd169b77e760d8ad9bc6421b24e230203c5aec8
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:08:52Z"
+              revision: 36a390dacd40bcd1aecffedda3928a4cff50d4de
+              buildVersion: 0.0.0-rc.55
+              source: https://github.com/onecx/onecx-document-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+    onecx-document-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-document-ui:0.0.0-rc.55
+        version: 0.0.0-rc.55
+        digest: sha256:4bb8b95f4aeca0297ffca06f7a25b04daee84b71aa2ad4b2265fac33624e09dd
+        images:
+            - image: ghcr.io/onecx/onecx-document-ui:0.0.0-rc.55
+              digest: sha256:91c1138fa350039d94d5ec1eb147b5af321918043677ca741d7eacc3b2953af7
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-30T17:29:28Z"
+              revision: 09945ca57ba05228ed1411a3a3b863a3ef0831f6
+              buildVersion: 0.0.0-rc.55
+              source: https://github.com/onecx/onecx-document-ui

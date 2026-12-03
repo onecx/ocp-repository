@@ -1,0 +1,93 @@
+apiVersion: v1
+organization: onecx
+product: onecx-help
+version: 1.11.0-rc.16
+createdAt: "2026-12-03T12:28:02Z"
+revision: 12db1f9a602d99d6d699ce43fabf85bc35fe9cb3
+buildVersion: 1.11.0-rc.16
+helm: oci://ghcr.io/onecx/charts/onecx-help:1.11.0-rc.16
+digest: sha256:1d00e68510c52e735f73e5499b5f8b4b0babcbb60ab2799d91a668b1a3c25360
+applications:
+    onecx-help-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-help-bff:1.11.0-rc.8
+        version: 1.11.0-rc.8
+        digest: sha256:31e7d00ed6b403c7b9aa1733cebdc2631b9b981f8d4cedf90e5d41167e8fe8c6
+        images:
+            - image: ghcr.io/onecx/onecx-help-bff:1.11.0-rc.8
+              digest: sha256:1fdf072ba1dade23a6703e4a2ababb8c0660eddb9e7099cdb335275bf354236a
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T11:46:02Z"
+              revision: 5471f5bbcc6dc38c5bb8f8790ba891ae09262f6e
+              buildVersion: 1.11.0-rc.8
+              source: https://github.com/onecx/onecx-help-bff
+            - image: ghcr.io/onecx/onecx-help-bff:1.11.0-rc.8-native
+              digest: sha256:d5d4fc28aa4e9145365b707a69079db43b2e6d746ff0024fb519387d3b31434a
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T11:59:52Z"
+              revision: 5471f5bbcc6dc38c5bb8f8790ba891ae09262f6e
+              buildVersion: 1.11.0-rc.8
+              source: https://github.com/onecx/onecx-help-bff
+    onecx-help-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-help-svc:1.11.0-rc.8
+        version: 1.11.0-rc.8
+        digest: sha256:d06bbc38dc86329ddfbdf2c509fd6696d9663068d6ae3056436f40f4764b5c9d
+        images:
+            - image: ghcr.io/onecx/onecx-help-svc:1.11.0-rc.8
+              digest: sha256:b463abfc88fd6a3fd1f24ac7e411278efd2b0ebac5307aeef8f2a256055e8e19
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T12:06:46Z"
+              revision: 0260f5bf247c5046d9344ea700196e9f855bbf06
+              buildVersion: 1.11.0-rc.8
+              source: https://github.com/onecx/onecx-help-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-help-svc:1.11.0-rc.8-native
+              digest: sha256:80742dbff020a41b11d82573df652b481b8eadb4f4c8b2bd605c58775a545451
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-03T12:26:44Z"
+              revision: 0260f5bf247c5046d9344ea700196e9f855bbf06
+              buildVersion: 1.11.0-rc.8
+              source: https://github.com/onecx/onecx-help-svc
+    onecx-help-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-help-ui:1.10.0-rc.4
+        version: 1.10.0-rc.4
+        digest: sha256:380f1f02724be9129fa1e387b06ce94bc04f91b8440a74c1d74cdb2aa1eb31fa
+        images:
+            - image: ghcr.io/onecx/onecx-help-ui:1.10.0-rc.4
+              digest: sha256:8b999053e7bcafd4176ae511190873b0a18d8c6080ea5ef0d3b10f35453b975c
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-30T17:23:30Z"
+              revision: 915a717098e1ecebbd745bacd6002c818c3add11
+              buildVersion: 1.10.0-rc.4
+              source: https://github.com/onecx/onecx-help-ui

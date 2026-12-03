@@ -1,0 +1,93 @@
+apiVersion: v1
+organization: onecx
+product: onecx-welcome
+version: 1.13.0-rc.18
+createdAt: "2026-12-03T17:03:16Z"
+revision: c2a57884c1ffa68c850ba70c58d8df29a1ea688d
+buildVersion: 1.13.0-rc.18
+helm: oci://ghcr.io/onecx/charts/onecx-welcome:1.13.0-rc.18
+digest: sha256:18c8251130182a5a882a26a93eb2e5790b4943e12381b4636a829bc5baf8740c
+applications:
+    onecx-welcome-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-welcome-bff:1.11.0-rc.9
+        version: 1.11.0-rc.9
+        digest: sha256:ec34d01c4dbfd37ce762294c7187deb252e1fa45bab32f1528bdecbb219a529e
+        images:
+            - image: ghcr.io/onecx/onecx-welcome-bff:1.11.0-rc.9
+              digest: sha256:2c12f7d7ee5c3a4526c0ddaa542e99464760f2c6ee17cdd5aab7a862883b4bf9
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:08:48Z"
+              revision: df3c9939419cba1a5416a1a9e616d1d6c6e058c9
+              buildVersion: 1.11.0-rc.9
+              source: https://github.com/onecx/onecx-welcome-bff
+            - image: ghcr.io/onecx/onecx-welcome-bff:1.11.0-rc.9-native
+              digest: sha256:9a92d122c04cb922c41fad09b1551dc7f5e398b6b9a19112a1a4bd7c6a6620a1
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:31:19Z"
+              revision: df3c9939419cba1a5416a1a9e616d1d6c6e058c9
+              buildVersion: 1.11.0-rc.9
+              source: https://github.com/onecx/onecx-welcome-bff
+    onecx-welcome-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-welcome-svc:1.12.0-rc.9
+        version: 1.12.0-rc.9
+        digest: sha256:eaed51bc64da0d091d7c9fb0f9e788f08ad5e5f87e8f13ffcab3789859d6907c
+        images:
+            - image: ghcr.io/onecx/onecx-welcome-svc:1.12.0-rc.9-native
+              digest: sha256:af3b6a0087b13a6253b15041b8c90f8c339fbd619684e9d9be71ce2eefd96a68
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T17:01:36Z"
+              revision: 3005e076864fef200e4e0bceca487d4b55539c05
+              buildVersion: 1.12.0-rc.9
+              source: https://github.com/onecx/onecx-welcome-svc
+            - image: ghcr.io/onecx/onecx-welcome-svc:1.12.0-rc.9
+              digest: sha256:f9b3ebf3d1df931e53d73449593ddd3e2ad88d932f3a198af8c0e41ceadc6913
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:22:33Z"
+              revision: 3005e076864fef200e4e0bceca487d4b55539c05
+              buildVersion: 1.12.0-rc.9
+              source: https://github.com/onecx/onecx-welcome-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+    onecx-welcome-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-welcome-ui:1.10.0-rc.4
+        version: 1.10.0-rc.4
+        digest: sha256:2e88f545ad345259057d9489d686580251a01ffe06a7afd23abc9103e27c33b0
+        images:
+            - image: ghcr.io/onecx/onecx-welcome-ui:1.10.0-rc.4
+              digest: sha256:105bcf4f44ec849d8bae1d16ba66b77f2c677c02386935a900cbe60eccce027b
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-30T17:26:06Z"
+              revision: a1d9c0100baa5127c3dee31605acbf9e9471683f
+              buildVersion: 1.10.0-rc.4
+              source: https://github.com/onecx/onecx-welcome-ui

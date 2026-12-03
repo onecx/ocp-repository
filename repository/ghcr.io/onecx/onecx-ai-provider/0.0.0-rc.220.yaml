@@ -1,0 +1,126 @@
+apiVersion: v1
+organization: onecx
+product: onecx-ai-provider
+version: 0.0.0-rc.220
+createdAt: "2026-12-03T16:58:32Z"
+revision: fb095091933fa76cd136f1d36647669bbd1a5c77
+buildVersion: 0.0.0-rc.220
+helm: oci://ghcr.io/onecx/charts/onecx-ai-provider:0.0.0-rc.220
+digest: sha256:0444e61cfdb50d228c38375d6362bbd59882a0bf4a07d499c1edafff39852f1c
+applications:
+    onecx-ai-provider-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-ai-provider-bff:0.0.0-rc.73
+        version: 0.0.0-rc.73
+        digest: sha256:85648731266f67ca4edd215523d97213ea8d283b8608a4f1cc9a53efa9647d0b
+        images:
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-ai-provider-bff:0.0.0-rc.73-native
+              digest: sha256:66db838613655513bfcfb1357fcdd05ab37b96999ad6ccfc0d8e628ea54dae9d
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:56:36Z"
+              revision: db8c0f8b348f33aeab540e086d2a9822535032ee
+              buildVersion: 0.0.0-rc.73
+              source: https://github.com/onecx/onecx-ai-provider-bff
+            - image: ghcr.io/onecx/onecx-ai-provider-bff:0.0.0-rc.73
+              digest: sha256:4b8f4334d88b3a464bc12c886aaf35a1a1e3339151fdac5ac385558c2266ee00
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:17:50Z"
+              revision: db8c0f8b348f33aeab540e086d2a9822535032ee
+              buildVersion: 0.0.0-rc.73
+              source: https://github.com/onecx/onecx-ai-provider-bff
+    onecx-ai-provider-runtime:
+        helm: oci://ghcr.io/onecx/charts/onecx-ai-provider-runtime:0.2.0-rc.3
+        version: 0.2.0-rc.3
+        digest: sha256:a37a2a6140d5ca533f32196f91269e9e16fff806a9ac297fb97ef4a52fda51e8
+        images:
+            - image: ghcr.io/onecx/onecx-ai-provider-runtime:0.2.0-rc.3
+              digest: sha256:a2e3207d106059a90744c4f83c77d180aafb65de37d9374cee74930b405c1821
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-10T13:35:07Z"
+              revision: 4954481e2b666907219b1a493740accccfffceb4
+              buildVersion: 0.2.0-rc.3
+              source: https://github.com/onecx/onecx-ai-provider-runtime
+            - image: ghcr.io/onecx/onecx-ai-provider-runtime:0.2.0-rc.3-native
+              digest: sha256:77ee3434f29da03ec77070696689e840ae385d62880623f1bc89b1909601253f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+    onecx-ai-provider-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-ai-provider-svc:0.0.0-rc.87
+        version: 0.0.0-rc.87
+        digest: sha256:9f6d8684c3a2e57992e9b3f1d99e68c26f445f308a595d28018b9dc27807787a
+        images:
+            - image: ghcr.io/onecx/onecx-ai-provider-svc:0.0.0-rc.87-native
+              digest: sha256:4b11eed4239b2330f8249a0fadd502622d7ddb18bd7a31e37b4de339e3574cd3
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-03T16:54:04Z"
+              revision: a5698777e55448b5a04b16b37cc2e41e5baadfb8
+              buildVersion: 0.0.0-rc.87
+              source: https://github.com/onecx/onecx-ai-provider-svc
+            - image: ghcr.io/onecx/onecx-ai-provider-svc:0.0.0-rc.87
+              digest: sha256:a298c4efeaf1a4994bea2826d252434cc462a903973c90e49d822a5024935c7f
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:13:29Z"
+              revision: a5698777e55448b5a04b16b37cc2e41e5baadfb8
+              buildVersion: 0.0.0-rc.87
+              source: https://github.com/onecx/onecx-ai-provider-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+    onecx-ai-provider-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-ai-provider-ui:0.0.0-rc.82
+        version: 0.0.0-rc.82
+        digest: sha256:25a7a834841bdf9b4c991201c175bc05bf9aa1cd6bf01966aa7d6dba38a389e1
+        images:
+            - image: ghcr.io/onecx/onecx-ai-provider-ui:0.0.0-rc.82
+              digest: sha256:813cc6d73c9e866d069fa2eef85e6eb4f9157d5ec562e60a9371b3ac37735c1f
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-30T17:37:31Z"
+              revision: ff8663ed3fe9531c65504e032610d16a3af34468
+              buildVersion: 0.0.0-rc.82
+              source: https://github.com/onecx/onecx-ai-provider-ui

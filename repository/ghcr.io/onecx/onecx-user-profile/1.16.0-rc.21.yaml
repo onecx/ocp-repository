@@ -1,0 +1,122 @@
+apiVersion: v1
+organization: onecx
+product: onecx-user-profile
+version: 1.16.0-rc.21
+createdAt: "2026-12-03T12:31:26Z"
+revision: 269303e695869b93e13dbfbd07168825c5349843
+buildVersion: 1.16.0-rc.21
+helm: oci://ghcr.io/onecx/charts/onecx-user-profile:1.16.0-rc.21
+digest: sha256:9f691ebe3b972a0f0108e4c8dde8b405ef4b3b2d49f2ce1c1e662709d4c860ae
+applications:
+    onecx-user-profile-avatar-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-user-profile-avatar-svc:1.14.0-rc.8
+        version: 1.14.0-rc.8
+        digest: sha256:2e43f8e32218aed3ebea8d0f1d9f315aebfebc10fb8d8f54f5fc10d2bdfc787f
+        images:
+            - image: ghcr.io/onecx/onecx-user-profile-avatar-svc:1.14.0-rc.8-native
+              digest: sha256:015a6afd5c13696c522878f5fe9d982c4b90e77855b06a441b3e0ced8da4475c
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T12:30:20Z"
+              revision: ceeace5f34cbfb165f1b7b6290045a186533cf89
+              buildVersion: 1.14.0-rc.8
+              source: https://github.com/onecx/onecx-user-profile-avatar-svc
+            - image: ghcr.io/onecx/onecx-user-profile-avatar-svc:1.14.0-rc.8
+              digest: sha256:2bc39a5ff2369556d60df43f48eb83d3380220f3dc3903e27303a1a9e8c9b6c0
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T12:11:32Z"
+              revision: ceeace5f34cbfb165f1b7b6290045a186533cf89
+              buildVersion: 1.14.0-rc.8
+              source: https://github.com/onecx/onecx-user-profile-avatar-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+    onecx-user-profile-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-user-profile-bff:1.15.0-rc.5
+        version: 1.15.0-rc.5
+        digest: sha256:e52f311977e5a7e2dee1b327a8c82f84e342330a08627811530f560a24744155
+        images:
+            - image: ghcr.io/onecx/onecx-user-profile-bff:1.15.0-rc.5-native
+              digest: sha256:fb1c4467ef894e3c24f32883b25a7444136e7d1613e8c8a127c834ec31820739
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+            - image: ghcr.io/onecx/onecx-user-profile-bff:1.15.0-rc.5
+              digest: sha256:a711bf7ea266bf3fe9d7b1d79e354fe2273aad17e6f500e0259ab3eea91c26b6
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-18T15:38:21Z"
+              revision: 0e4267a1515e508c4707337a7980b76a81f4dfc7
+              buildVersion: 1.15.0-rc.5
+              source: https://github.com/onecx/onecx-user-profile-bff
+    onecx-user-profile-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-user-profile-svc:1.15.0-rc.6
+        version: 1.15.0-rc.6
+        digest: sha256:d287a14120f2f7d38982cf50899e798b972ec7224c9ee6841b5e04e77939ec2d
+        images:
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-user-profile-svc:1.15.0-rc.6-native
+              digest: sha256:53fcafda5ee4fe9c4016718c343fa7ec4a0d8d498094fa8cf6afeb289a7edfab
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+            - image: ghcr.io/onecx/onecx-user-profile-svc:1.15.0-rc.6
+              digest: sha256:35f0e625e2a7c0aae5f54d9260f6a33f8c7a5c3ce60b4fd361ab0d34998c6020
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-20T16:24:16Z"
+              revision: 065cafeee963a299e333fc9b0c907e6294cbdd81
+              buildVersion: 1.15.0-rc.6
+              source: https://github.com/onecx/onecx-user-profile-svc
+    onecx-user-profile-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-user-profile-ui:1.14.0-rc.4
+        version: 1.14.0-rc.4
+        digest: sha256:cbc42d69671d0bd3cd39bd02d4df3fdcc53be5f779097176f619dc4cf4ca967c
+        images:
+            - image: ghcr.io/onecx/onecx-user-profile-ui:1.14.0-rc.4
+              digest: sha256:7e295e86fe08ffaf28eea430ece9ef235f40bdade033f38bdfc498941a38e158
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-11-30T17:25:46Z"
+              revision: d8f9d9704a0cd8791f5f566a253e7edb78373f1e
+              buildVersion: 1.14.0-rc.4
+              source: https://github.com/onecx/onecx-user-profile-ui

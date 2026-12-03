@@ -1,0 +1,51 @@
+apiVersion: v1
+organization: onecx
+product: onecx-k8s
+version: 1.2.0-rc.34
+createdAt: "2026-12-03T16:47:35Z"
+revision: 056e2a01941d3777160c81877b8c2dcbe5eff072
+buildVersion: 1.2.0-rc.34
+helm: oci://ghcr.io/onecx/charts/onecx-k8s:1.2.0-rc.34
+digest: sha256:b0750a383400b6f379896815cca39fc7017f54398a22b39f45989cfba057fb00
+applications:
+    onecx-k8s-crds:
+        helm: oci://ghcr.io/onecx/charts/onecx-k8s-crds:1.4.0-rc.1
+        version: 1.4.0-rc.1
+        digest: sha256:5f0fe7de83fdfbc25a31550058f1f74ed29a82be89964034225540b68264d38c
+    onecx-k8s-db-postgresql-operator:
+        helm: oci://ghcr.io/onecx/charts/onecx-k8s-db-postgresql-operator:1.2.0-rc.35
+        version: 1.2.0-rc.35
+        digest: sha256:02d6a4c6bc1aaae61bc17a3ecb896b9a6497003fc9195b6c42c8fbfda49a9f0a
+        images:
+            - image: ghcr.io/onecx/onecx-k8s-db-postgresql-operator:1.2.0-rc.35-native
+              digest: sha256:27d9708330ef2a3a31b5b32713be888801e92707dd66e791539ab30de53ad8b2
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-03T16:44:34Z"
+              revision: 49580958ae9183f4b2288884da3672f818a6f88a
+              buildVersion: 1.2.0-rc.35
+              source: https://github.com/onecx/onecx-k8s-db-postgresql-operator
+            - image: ghcr.io/onecx/onecx-k8s-db-postgresql-operator:1.2.0-rc.35
+              digest: sha256:28a19b6fa4d9866380dab4e75e7ea2a62836fdd13874b17f6c52766bc23970d1
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T16:09:38Z"
+              revision: 49580958ae9183f4b2288884da3672f818a6f88a
+              buildVersion: 1.2.0-rc.35
+              source: https://github.com/onecx/onecx-k8s-db-postgresql-operator
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
