@@ -1,0 +1,93 @@
+apiVersion: v1
+organization: onecx
+product: onecx-bookmark
+version: 0.0.0-rc.457
+createdAt: "2026-12-07T11:42:59Z"
+revision: 1f91b50a58aafd8a6cb42e31aa78f0868a811756
+buildVersion: 0.0.0-rc.457
+helm: oci://ghcr.io/onecx/charts/onecx-bookmark:0.0.0-rc.457
+digest: sha256:c4cda312e361087f22aa81c41519549d8643282a125611a31bbea75dc0955397
+applications:
+    onecx-bookmark-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-bookmark-bff:0.0.0-rc.149
+        version: 0.0.0-rc.149
+        digest: sha256:25747bb80e542981d14fddbfe0db70fd662188b8f08de66ebbcacf58852cd958
+        images:
+            - image: ghcr.io/onecx/onecx-bookmark-bff:0.0.0-rc.149-native
+              digest: sha256:7f6073062c396590b31e38f3f5cf396ab4d684acc30103afe1cf76da44a66f41
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-03T14:10:18Z"
+              revision: 24d7ecaa5e55cd7c6c5dcbd4311f5e4a2d34a6d1
+              buildVersion: 0.0.0-rc.149
+              source: https://github.com/onecx/onecx-bookmark-bff
+            - image: ghcr.io/onecx/onecx-bookmark-bff:0.0.0-rc.149
+              digest: sha256:edc496b80e0c7bab91efeb21c0f16a9ba6b359bb78853deadfdf147a783f1b77
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-03T12:51:09Z"
+              revision: 24d7ecaa5e55cd7c6c5dcbd4311f5e4a2d34a6d1
+              buildVersion: 0.0.0-rc.149
+              source: https://github.com/onecx/onecx-bookmark-bff
+    onecx-bookmark-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-bookmark-svc:0.0.0-rc.164
+        version: 0.0.0-rc.164
+        digest: sha256:ba73ed2d7a00f11ffdc26b7de77703471a6cd8cfa176c0f8137052c2511c0218
+        images:
+            - image: ghcr.io/onecx/onecx-bookmark-svc:0.0.0-rc.164
+              digest: sha256:07471e64b70c65e8b1350e56d9802d0293d087d86827d0b92cca242a48f6a330
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-04T21:07:23Z"
+              revision: 8a8ed1f937912a8b7d878411695e95a325b306f0
+              buildVersion: 0.0.0-rc.164
+              source: https://github.com/onecx/onecx-bookmark-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-bookmark-svc:0.0.0-rc.164-native
+              digest: sha256:1e7647d6adfb242d1c7b26bf3cd1a720fd701a031bb22c371668d88f496ab05a
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-04T21:19:49Z"
+              revision: 8a8ed1f937912a8b7d878411695e95a325b306f0
+              buildVersion: 0.0.0-rc.164
+              source: https://github.com/onecx/onecx-bookmark-svc
+    onecx-bookmark-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-bookmark-ui:0.0.0-rc.179
+        version: 0.0.0-rc.179
+        digest: sha256:4bb4fb061b5568fe8249cf9d512ed47b598da6719e3ba17a7cf5853b7d6216d4
+        images:
+            - image: ghcr.io/onecx/onecx-bookmark-ui:0.0.0-rc.179
+              digest: sha256:de779bab705e533a06c093ac1dc87505ae71c88c17ce1ae8b34650c5bc260803
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-07T11:41:22Z"
+              revision: 4dbb52353ebd4d0fa7a135fb820ac3074d82a545
+              buildVersion: 0.0.0-rc.179
+              source: https://github.com/onecx/onecx-bookmark-ui
