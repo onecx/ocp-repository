@@ -1,0 +1,151 @@
+apiVersion: v1
+organization: onecx
+product: onecx-workspace
+version: 1.24.0-rc.40
+createdAt: "2026-12-09T21:32:30Z"
+revision: 6d66e7ec62b3d2b22d3406b54216d7c1efa92062
+buildVersion: 1.24.0-rc.40
+helm: oci://ghcr.io/onecx/charts/onecx-workspace:1.24.0-rc.40
+digest: sha256:773690a5ed5b8f45efef34140ee682057ff3a2fdcbec67964c9b3a31fbb45ade
+applications:
+    onecx-workspace-api-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-workspace-api-bff:1.11.0-rc.11
+        version: 1.11.0-rc.11
+        digest: sha256:5893c06703cbf09544727d5ac49dee915d69347a4b951de2e777179882390a76
+        images:
+            - image: ghcr.io/onecx/onecx-workspace-api-bff:1.11.0-rc.11
+              digest: sha256:42993a0c9fe4c9047b7a0c31c67e6724e894ce3a14c525e4f30ed34ccb615247
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T20:48:37Z"
+              revision: 6bdd458570a8e3f7ec6c367144d4616c9bd23aa9
+              buildVersion: 1.11.0-rc.11
+              source: https://github.com/onecx/onecx-workspace-api-bff
+            - image: ghcr.io/onecx/onecx-workspace-api-bff:1.11.0-rc.11-native
+              digest: sha256:36324491b1212f05c7a6815c3c03d1ed75de32cc53a3c7309715827074bb36f5
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-09T21:21:14Z"
+              revision: 6bdd458570a8e3f7ec6c367144d4616c9bd23aa9
+              buildVersion: 1.11.0-rc.11
+              source: https://github.com/onecx/onecx-workspace-api-bff
+    onecx-workspace-api-legacy:
+        helm: oci://ghcr.io/onecx/charts/onecx-workspace-api-legacy:1.13.0-rc.10
+        version: 1.13.0-rc.10
+        digest: sha256:255191e2f3b94cc12427af383305cdeb4bcb47da15b315514c8f39ede335c186
+        images:
+            - image: ghcr.io/onecx/onecx-workspace-api-legacy:1.13.0-rc.10-native
+              digest: sha256:a6586907f8f8cf917a0cd251ea414ce320048051d61a9f8929271364eecf5a2d
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-04T15:26:09Z"
+              revision: 1a09185d24c8bd0d9ba5e78c3c260838eab83a0a
+              buildVersion: 1.13.0-rc.10
+              source: https://github.com/onecx/onecx-workspace-api-legacy
+            - image: ghcr.io/onecx/onecx-workspace-api-legacy:1.13.0-rc.10
+              digest: sha256:b5c29e8e1122d4f63ef79207187c921a20914cc93c23dc9f87455aa5f16302e8
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-04T15:07:58Z"
+              revision: 1a09185d24c8bd0d9ba5e78c3c260838eab83a0a
+              buildVersion: 1.13.0-rc.10
+              source: https://github.com/onecx/onecx-workspace-api-legacy
+    onecx-workspace-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-workspace-bff:1.15.0-rc.11
+        version: 1.15.0-rc.11
+        digest: sha256:59a36cfcab61cf9b20005e04be0892a22516b874abd469cd854aeb157e72fb8a
+        images:
+            - image: ghcr.io/onecx/onecx-workspace-bff:1.15.0-rc.11
+              digest: sha256:cf238c2c51fe11ae745a7d8097089f191858b521ba05ef19f6a418b9602af4e2
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T20:47:59Z"
+              revision: b4693c77037d6ed84d07c1c01c1579ddb1940055
+              buildVersion: 1.15.0-rc.11
+              source: https://github.com/onecx/onecx-workspace-bff
+            - image: ghcr.io/onecx/onecx-workspace-bff:1.15.0-rc.11-native
+              digest: sha256:c7b590b707e60d882f8cdfdfdb98130778c00b6a9a75fd005fe6fae4ac1f375f
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:02:11Z"
+              revision: b4693c77037d6ed84d07c1c01c1579ddb1940055
+              buildVersion: 1.15.0-rc.11
+              source: https://github.com/onecx/onecx-workspace-bff
+    onecx-workspace-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-workspace-svc:1.15.0-rc.11
+        version: 1.15.0-rc.11
+        digest: sha256:618d054079291225ce7da86fb429ff630ba4943f93748b90e0d06994adeea834
+        images:
+            - image: ghcr.io/onecx/onecx-workspace-svc:1.15.0-rc.11
+              digest: sha256:15ce43b9cfe08ce762564f36ca6858d3c672392e2b786451d8405d6327aaf328
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T20:45:31Z"
+              revision: 4515515a12d3d4c12a2da44625d2b5b12d58f4dd
+              buildVersion: 1.15.0-rc.11
+              source: https://github.com/onecx/onecx-workspace-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-workspace-svc:1.15.0-rc.11-native
+              digest: sha256:fde3c89f4cae7413a8e38ac02ecbc68c8b1ff72a47dca22855f73d98c4fb9c12
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-09T21:25:22Z"
+              revision: 4515515a12d3d4c12a2da44625d2b5b12d58f4dd
+              buildVersion: 1.15.0-rc.11
+              source: https://github.com/onecx/onecx-workspace-svc
+    onecx-workspace-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-workspace-ui:1.19.0-rc.10
+        version: 1.19.0-rc.10
+        digest: sha256:f34911341bced9983eb5ddc91e7951e35c096ff5a4dbae2440b4c43000690b8f
+        images:
+            - image: ghcr.io/onecx/onecx-workspace-ui:1.19.0-rc.10
+              digest: sha256:dfb4ea1fd0c39a0ed503cfc2ff76431bc22f099aa8c350f1c0f42d9c0b13c9e8
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-07T11:41:40Z"
+              revision: 6e6c914593268c7dc3c2cad0f49766e61cb2ab3a
+              buildVersion: 1.19.0-rc.10
+              source: https://github.com/onecx/onecx-workspace-ui

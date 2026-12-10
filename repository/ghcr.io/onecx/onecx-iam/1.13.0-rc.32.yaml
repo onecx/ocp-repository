@@ -1,0 +1,114 @@
+apiVersion: v1
+organization: onecx
+product: onecx-iam
+version: 1.13.0-rc.32
+createdAt: "2026-12-09T21:38:40Z"
+revision: d4b642158ee7a78af9e759649de54985b5bd6c6f
+buildVersion: 1.13.0-rc.32
+helm: oci://ghcr.io/onecx/charts/onecx-iam:1.13.0-rc.32
+digest: sha256:c42c98a59948e218958707de8415d95006a26eed9305b9dba3c66e3ce0bd6f43
+applications:
+    onecx-iam-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-iam-bff:1.11.0-rc.11
+        version: 1.11.0-rc.11
+        digest: sha256:17c39738183cc00ef82971b63f33458df00268fe6391aa2c2884e4b1c3dc1791
+        images:
+            - image: ghcr.io/onecx/onecx-iam-bff:1.11.0-rc.11-native
+              digest: sha256:9b43a3bb005c8b3f4d671a126ba96ba721f849fa1bdaa2c2b82ee01a329e68a7
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-09T21:37:32Z"
+              revision: 15e4adb864c3cabe4a126309f6c57e0db31d11a6
+              buildVersion: 1.11.0-rc.11
+              source: https://github.com/onecx/onecx-iam-bff
+            - image: ghcr.io/onecx/onecx-iam-bff:1.11.0-rc.11
+              digest: sha256:5f71a039021a0775ab8a214adb6fa952aeab0c874b2d1fae40fb8f82edf5c0a9
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:14:47Z"
+              revision: 15e4adb864c3cabe4a126309f6c57e0db31d11a6
+              buildVersion: 1.11.0-rc.11
+              source: https://github.com/onecx/onecx-iam-bff
+    onecx-iam-kc-client-operator:
+        helm: oci://ghcr.io/onecx/charts/onecx-iam-kc-client-operator:1.13.0-rc.1
+        version: 1.13.0-rc.1
+        digest: sha256:badcdc799b45dd29d7c8e0f80b901b1fe3e98f5a22dbd9ae6e0d98f68eefc7fb
+        images:
+            - image: ghcr.io/onecx/onecx-iam-kc-client-operator:1.13.0-rc.1-native
+              digest: sha256:646bf7338e53d556af83c13fd73209513b196c1f2d1a746ba9d3a4df95654548
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-04T15:36:18Z"
+              revision: 6da86e7eda473e29f81ac9a90427a0d08bd3082b
+              buildVersion: 1.13.0-rc.1
+              source: https://github.com/onecx/onecx-iam-kc-client-operator
+            - image: ghcr.io/onecx/onecx-iam-kc-client-operator:1.13.0-rc.1
+              digest: sha256:18badd49a4776a3cfdeeb56f81dda0e3f97ac5487d57582dda93baff47a0cf8f
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-04T14:59:05Z"
+              revision: 6da86e7eda473e29f81ac9a90427a0d08bd3082b
+              buildVersion: 1.13.0-rc.1
+              source: https://github.com/onecx/onecx-iam-kc-client-operator
+    onecx-iam-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-iam-svc:1.6.0-rc.11
+        version: 1.6.0-rc.11
+        digest: sha256:6ddccb9535e94f8505d89dbb0747cfd1c48dbf4b8cfd7305c62acc2301dd62de
+        images:
+            - image: ghcr.io/onecx/onecx-iam-svc:1.6.0-rc.11
+              digest: sha256:de033fef2aa7efc884bf206821ed5ab1b3ae14cf547371e6d0eb74b4bf1e9855
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:15:01Z"
+              revision: 0f28dcc3534821dd6e2cf8821292c088e4c3e163
+              buildVersion: 1.6.0-rc.11
+              source: https://github.com/onecx/onecx-iam-svc
+            - image: ghcr.io/onecx/onecx-iam-svc:1.6.0-rc.11-native
+              digest: sha256:f7370e6c1477d9641596db19f399cbada85ba47eb525785f358b1b7fea0532c5
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:31:43Z"
+              revision: 0f28dcc3534821dd6e2cf8821292c088e4c3e163
+              buildVersion: 1.6.0-rc.11
+              source: https://github.com/onecx/onecx-iam-svc
+    onecx-iam-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-iam-ui:1.9.0-rc.5
+        version: 1.9.0-rc.5
+        digest: sha256:0054d22ab8753173b7a3e15a52d7ed559c4dda8b5ec8e125c5f939663d25705d
+        images:
+            - image: ghcr.io/onecx/onecx-iam-ui:1.9.0-rc.5
+              digest: sha256:53053874823bd73f83561c91168656bffae829fd7fa639c96dd1bf8cf40a1d96
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-07T11:38:25Z"
+              revision: cc9559850619c55e62b5c9612b0d7b0abff2c124
+              buildVersion: 1.9.0-rc.5
+              source: https://github.com/onecx/onecx-iam-ui

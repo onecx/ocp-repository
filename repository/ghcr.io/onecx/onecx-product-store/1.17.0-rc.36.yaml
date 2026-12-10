@@ -1,0 +1,122 @@
+apiVersion: v1
+organization: onecx
+product: onecx-product-store
+version: 1.17.0-rc.36
+createdAt: "2026-12-09T21:22:52Z"
+revision: 4787d0a28c4e24b259d49b2c46789ea924694633
+buildVersion: 1.17.0-rc.36
+helm: oci://ghcr.io/onecx/charts/onecx-product-store:1.17.0-rc.36
+digest: sha256:d4dc84f951cbce0a073a9e6c2c6ea59ae36f12d8b5dcfec5cff5b888a1e77cd5
+applications:
+    onecx-product-store-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-product-store-bff:1.13.0-rc.11
+        version: 1.13.0-rc.11
+        digest: sha256:122848426acb72d59758040c78c55bc536301b93571595280d0f2acef2c24116
+        images:
+            - image: ghcr.io/onecx/onecx-product-store-bff:1.13.0-rc.11-native
+              digest: sha256:999ed2fc202121fc45a4073e819d3726d4b67ebc6b60c99c92b7ec227838189d
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:07:33Z"
+              revision: b43854e80be2ced1a645a58fc0a178725de8aad1
+              buildVersion: 1.13.0-rc.11
+              source: https://github.com/onecx/onecx-product-store-bff
+            - image: ghcr.io/onecx/onecx-product-store-bff:1.13.0-rc.11
+              digest: sha256:92ffd0db08b6cc47fe6d052b524fb19c57a011de33cd34efe3763d6cdeb6bb9a
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T20:39:20Z"
+              revision: b43854e80be2ced1a645a58fc0a178725de8aad1
+              buildVersion: 1.13.0-rc.11
+              source: https://github.com/onecx/onecx-product-store-bff
+    onecx-product-store-operator:
+        helm: oci://ghcr.io/onecx/charts/onecx-product-store-operator:1.12.0-rc.10
+        version: 1.12.0-rc.10
+        digest: sha256:d85da650f816c68bfcba5dfdef9408ff577f18d1e336cae1409e1379234e169d
+        images:
+            - image: ghcr.io/onecx/onecx-product-store-operator:1.12.0-rc.10-native
+              digest: sha256:e4a073beeb0cbc8fd97e28bc5e6c9d2a0b3a9ab7bb5ce91a2f6f41fe9d2bc1cd
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-04T21:15:10Z"
+              revision: 27b6c20e26ccc9e9b9ee2ff747bb75fa2e3981a4
+              buildVersion: 1.12.0-rc.10
+              source: https://github.com/onecx/onecx-product-store-operator
+            - image: ghcr.io/onecx/onecx-product-store-operator:1.12.0-rc.10
+              digest: sha256:8088b7a9b4acb447689abdd4e8eb54e4d64e6067f0396654a7d86d8a94d56aaf
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-04T21:04:51Z"
+              revision: 27b6c20e26ccc9e9b9ee2ff747bb75fa2e3981a4
+              buildVersion: 1.12.0-rc.10
+              source: https://github.com/onecx/onecx-product-store-operator
+    onecx-product-store-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-product-store-svc:1.17.0-rc.11
+        version: 1.17.0-rc.11
+        digest: sha256:b999800818ad9d603ebfa6f7c62963f53253932c1d6fca8f7482cc852b40a68f
+        images:
+            - image: ghcr.io/onecx/onecx-product-store-svc:1.17.0-rc.11-native
+              digest: sha256:b8914344a141bdd4e3fbbf7dc8f77a12c54645b7db084faa8320bfe1ed3c454a
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:11:49Z"
+              revision: 8275592a82285dd3bc52314334514965838d2304
+              buildVersion: 1.17.0-rc.11
+              source: https://github.com/onecx/onecx-product-store-svc
+            - image: ghcr.io/onecx/onecx-product-store-svc:1.17.0-rc.11
+              digest: sha256:a15cdffe9137fe10a1bacbdd1ab3fcdc7dc9337f8225253f12c90c699c2c5292
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T20:49:16Z"
+              revision: 8275592a82285dd3bc52314334514965838d2304
+              buildVersion: 1.17.0-rc.11
+              source: https://github.com/onecx/onecx-product-store-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+    onecx-product-store-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-product-store-ui:1.14.0-rc.15
+        version: 1.14.0-rc.15
+        digest: sha256:6a9d743c01d06abf2e9bb20bd13b29320b516cc90dddacee4600a9b95b35859f
+        images:
+            - image: ghcr.io/onecx/onecx-product-store-ui:1.14.0-rc.15
+              digest: sha256:64c45d739876fe710f03224d01c0cbab9e0ac24ef4663a691f1826502591303a
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T05:43:38Z"
+              revision: 496960a79a740c72a53563a1ad377ae0eef50a77
+              buildVersion: 1.14.0-rc.15
+              source: https://github.com/onecx/onecx-product-store-ui

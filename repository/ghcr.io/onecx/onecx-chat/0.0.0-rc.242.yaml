@@ -1,0 +1,105 @@
+apiVersion: v1
+organization: onecx
+product: onecx-chat
+version: 0.0.0-rc.242
+createdAt: "2026-12-09T21:33:47Z"
+revision: 6cceb913c8e452a56e7dc065cbb56c7f8940c7ca
+buildVersion: 0.0.0-rc.242
+helm: oci://ghcr.io/onecx/charts/onecx-chat:0.0.0-rc.242
+digest: sha256:aac03c389b18625dd62b71bb47c6cbdb25fa56e6108092762a88d1eb21c8fbef
+applications:
+    onecx-chat-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-chat-bff:0.0.0-rc.77
+        version: 0.0.0-rc.77
+        digest: sha256:7dd8893acd68a8d48b813cbc9c4b46d9bf6d143b43dbecb194b6ead52a4488ef
+        images:
+            - image: ghcr.io/onecx/onecx-chat-bff:0.0.0-rc.77-native
+              digest: sha256:ae5907346b2aca4fd4db7ffa7c1ddbc73f64c30e4490cf475f922a11e50c711d
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:32:29Z"
+              revision: 175d661e05a1f40371c320f65da631d7cf340929
+              buildVersion: 0.0.0-rc.77
+              source: https://github.com/onecx/onecx-chat-bff
+            - image: ghcr.io/onecx/onecx-chat-bff:0.0.0-rc.77
+              digest: sha256:548a5248e25e4278d72ca75c4e8c355bfc06adb66804a4097a8827ac0f100f5f
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:08:33Z"
+              revision: 175d661e05a1f40371c320f65da631d7cf340929
+              buildVersion: 0.0.0-rc.77
+              source: https://github.com/onecx/onecx-chat-bff
+    onecx-chat-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-chat-svc:0.0.0-rc.86
+        version: 0.0.0-rc.86
+        digest: sha256:51a0bee62b768d5ed63ad4cc47c14b86b78775a51f1f7be6f67f5a689834eb67
+        images:
+            - image: ghcr.io/onecx/onecx-chat-svc:0.0.0-rc.86
+              digest: sha256:e7663f532a8bbf8ccdbaffef4373385b0841bde19f7c15c15ed3828abc9eb9f7
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-04T15:12:28Z"
+              revision: 6608329be7cee4f8ef0e9332adafd192e4dcb41f
+              buildVersion: 0.0.0-rc.86
+              source: https://github.com/onecx/onecx-chat-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-chat-svc:0.0.0-rc.86-native
+              digest: sha256:ff6e4d9cdda34243028f5a70f999f947ca5e0fa99abb397b7165083cf3fed276
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-04T15:46:23Z"
+              revision: 6608329be7cee4f8ef0e9332adafd192e4dcb41f
+              buildVersion: 0.0.0-rc.86
+              source: https://github.com/onecx/onecx-chat-svc
+    onecx-chat-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-chat-ui:0.0.0-rc.112
+        version: 0.0.0-rc.112
+        digest: sha256:beebcfc5f62383d9d68301c08326b957ecfaa77843c7deb7076f6c1dd404e48e
+        images:
+            - image: ghcr.io/onecx/onecx-chat-ui:0.0.0-rc.112
+              digest: sha256:4411df61043989b7f805e8ab48a60bfec232f67f5d88281c5a1cc59382f31568
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-07T11:40:27Z"
+              revision: 08896e686a30f45d6911b924b87f4bb5d931a36b
+              buildVersion: 0.0.0-rc.112
+              source: https://github.com/onecx/onecx-chat-ui
+    onecx-pipecat:
+        helm: oci://ghcr.io/onecx/charts/onecx-pipecat:0.0.0-rc.50
+        version: 0.0.0-rc.50
+        digest: sha256:fece635656fddd6879894b337030ee4aafa15816fc3e463e2a61d68d1b681ac1
+        images:
+            - image: ghcr.io/onecx/onecx-pipecat:0.0.0-rc.50
+              digest: sha256:6649341472e15cebfa12efd113a3f70999046299bfa3418dc6b2820507eb41d3
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+              key: containers

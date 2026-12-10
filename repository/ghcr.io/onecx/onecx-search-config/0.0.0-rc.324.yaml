@@ -1,0 +1,93 @@
+apiVersion: v1
+organization: onecx
+product: onecx-search-config
+version: 0.0.0-rc.324
+createdAt: "2026-12-09T21:29:47Z"
+revision: 8b8e458997bda444c3258f1f5e7f1b0f248d90e1
+buildVersion: 0.0.0-rc.324
+helm: oci://ghcr.io/onecx/charts/onecx-search-config:0.0.0-rc.324
+digest: sha256:d74187780d52ad873395e7413fa4b580ae636a21d58dba6f424c48d41a324ec9
+applications:
+    onecx-search-config-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-search-config-bff:0.0.0-rc.131
+        version: 0.0.0-rc.131
+        digest: sha256:c34179db26ab9cbf27e4f43763b502b971a3549d4607a714aedffc3f48953854
+        images:
+            - image: ghcr.io/onecx/onecx-search-config-bff:0.0.0-rc.131-native
+              digest: sha256:73394ba4e57df749fd1408d0689fd57befbdf146e2772df31f99a0c717585ffa
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-09T21:22:32Z"
+              revision: 33f2993259ecb75f24099c7452104d8b0da1a914
+              buildVersion: 0.0.0-rc.131
+              source: https://github.com/onecx/onecx-search-config-bff
+            - image: ghcr.io/onecx/onecx-search-config-bff:0.0.0-rc.131
+              digest: sha256:889ba2383b125379e3ba0afb1d4b4e7d7e198c435f516ea20f937238b175a0ef
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:03:20Z"
+              revision: 33f2993259ecb75f24099c7452104d8b0da1a914
+              buildVersion: 0.0.0-rc.131
+              source: https://github.com/onecx/onecx-search-config-bff
+    onecx-search-config-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-search-config-svc:0.0.0-rc.162
+        version: 0.0.0-rc.162
+        digest: sha256:84a00c078cd4fb2d54a0513e5f2211c7e3d076fa06154ca34450bb866a2a2b2b
+        images:
+            - image: ghcr.io/onecx/onecx-search-config-svc:0.0.0-rc.162-native
+              digest: sha256:69d5ce38f458a30b0640c6d2da881d527f0f8be3d7241bbe0cda917e153eee7b
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-09T21:06:21Z"
+              revision: ef592e9000322f7db748cfebfbf68b238ccb1905
+              buildVersion: 0.0.0-rc.162
+              source: https://github.com/onecx/onecx-search-config-svc
+            - image: ghcr.io/onecx/onecx-search-config-svc:0.0.0-rc.162
+              digest: sha256:51cdeb2654cc6d8eb4fbcc625506cbe339dc97e16fe990fa2e710f60a22a45bd
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T20:34:13Z"
+              revision: ef592e9000322f7db748cfebfbf68b238ccb1905
+              buildVersion: 0.0.0-rc.162
+              source: https://github.com/onecx/onecx-search-config-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+    onecx-search-config-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-search-config-ui:0.0.0-rc.90
+        version: 0.0.0-rc.90
+        digest: sha256:78bfc398f79b8f7512a5883a8fb0a89b6ed6b315e020f3ab9222f2e41bde410d
+        images:
+            - image: ghcr.io/onecx/onecx-search-config-ui:0.0.0-rc.90
+              digest: sha256:faee4bc953d7588444143840b63980ffad81406241fa74e404a0c65e35392eaf
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-07T11:41:18Z"
+              revision: 3626cc78bcee5fbc45ef7dad39bf3a5d6375025b
+              buildVersion: 0.0.0-rc.90
+              source: https://github.com/onecx/onecx-search-config-ui
