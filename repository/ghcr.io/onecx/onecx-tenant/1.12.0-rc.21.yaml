@@ -1,0 +1,93 @@
+apiVersion: v1
+organization: onecx
+product: onecx-tenant
+version: 1.12.0-rc.21
+createdAt: "2026-12-11T15:23:42Z"
+revision: c6acfb1fa914610a26496cf7d103910a515eccd0
+buildVersion: 1.12.0-rc.21
+helm: oci://ghcr.io/onecx/charts/onecx-tenant:1.12.0-rc.21
+digest: sha256:b98b9a4e5efd8f52d5e2346b2761cc8415ba20f6e69b02e1e20e87d988d9bcdf
+applications:
+    onecx-tenant-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-tenant-bff:1.11.0-rc.12
+        version: 1.11.0-rc.12
+        digest: sha256:5d5fa91d4cc6fbfb6533bf26635504f5ad37354e97717488e70332c2501fe0e9
+        images:
+            - image: ghcr.io/onecx/onecx-tenant-bff:1.11.0-rc.12
+              digest: sha256:e43342137282d5462c0091f150ad9dae1873b3523881d65401edc1c7086eefe3
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-11T14:43:37Z"
+              revision: 3d56e876071871555ece8b8fe319371c8c6c42fa
+              buildVersion: 1.11.0-rc.12
+              source: https://github.com/onecx/onecx-tenant-bff
+            - image: ghcr.io/onecx/onecx-tenant-bff:1.11.0-rc.12-native
+              digest: sha256:cea133e096ccb25c135bbf17f4e825c694d58a8f32d6439f9056d85655ee8d12
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-11T15:11:16Z"
+              revision: 3d56e876071871555ece8b8fe319371c8c6c42fa
+              buildVersion: 1.11.0-rc.12
+              source: https://github.com/onecx/onecx-tenant-bff
+    onecx-tenant-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-tenant-svc:1.12.0-rc.11
+        version: 1.12.0-rc.11
+        digest: sha256:0b96a5b4e1487b3ff1f5702019ab69e0c2901b5303b9ddb5746687db424f3e33
+        images:
+            - image: ghcr.io/onecx/onecx-tenant-svc:1.12.0-rc.11
+              digest: sha256:a08fbff264cde1fe42379fb861ebeaff7f99a6591f0e9f0fcf6830acee935638
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T20:35:01Z"
+              revision: 0b3b3865e0d8617a54e7cf1f49fefd672f421d1b
+              buildVersion: 1.12.0-rc.11
+              source: https://github.com/onecx/onecx-tenant-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-tenant-svc:1.12.0-rc.11-native
+              digest: sha256:c0a2960d33039eba1df3f174b2c46246f1b44160233f5145534979f033bb3a24
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-09T21:20:25Z"
+              revision: 0b3b3865e0d8617a54e7cf1f49fefd672f421d1b
+              buildVersion: 1.12.0-rc.11
+              source: https://github.com/onecx/onecx-tenant-svc
+    onecx-tenant-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-tenant-ui:1.9.0-rc.5
+        version: 1.9.0-rc.5
+        digest: sha256:c2e98330d52975bb1beba2284ea65eff07055f02e35e5d37544e913e33dbbcdb
+        images:
+            - image: ghcr.io/onecx/onecx-tenant-ui:1.9.0-rc.5
+              digest: sha256:d490a91af750f922a11e2b39ec92ae7f52de676d4fd39d48bfbe398f8702f0a8
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-07T11:40:26Z"
+              revision: d9b38e2c91714ff6cedccfb714f0afae9728f059
+              buildVersion: 1.9.0-rc.5
+              source: https://github.com/onecx/onecx-tenant-ui

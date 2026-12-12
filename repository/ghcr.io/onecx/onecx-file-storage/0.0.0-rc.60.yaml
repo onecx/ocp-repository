@@ -1,0 +1,47 @@
+apiVersion: v1
+organization: onecx
+product: onecx-file-storage
+version: 0.0.0-rc.60
+createdAt: "2026-12-11T15:53:26Z"
+revision: 4e7cf01c02688cd9397093e4c86c0d14762150fd
+buildVersion: 0.0.0-rc.60
+helm: oci://ghcr.io/onecx/charts/onecx-file-storage:0.0.0-rc.60
+digest: sha256:727ee5963e028fe888f43a83e0eeb0c867043bff572cd08543a2a2df4721b64f
+applications:
+    onecx-file-storage-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-file-storage-svc:0.0.0-rc.68
+        version: 0.0.0-rc.68
+        digest: sha256:437b1184735cb44159a57a4824a66dcc31af42bf8ad8129073666cb864cd51d5
+        images:
+            - image: ghcr.io/onecx/onecx-file-storage-svc:0.0.0-rc.68
+              digest: sha256:e604d35767650ba26c971cc91a965514ec6e0ebb1def67f68de8fcbde8105740
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-11T15:40:14Z"
+              revision: 16c320affc85a281df68ee0ac38b0f65f9757cde
+              buildVersion: 0.0.0-rc.68
+              source: https://github.com/onecx/onecx-file-storage-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-file-storage-svc:0.0.0-rc.68-native
+              digest: sha256:575b1884ad31d7e2a9c35b5c027c492c26cbf4e6530847211db2af4c27bfc1b6
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-11T15:52:28Z"
+              revision: 16c320affc85a281df68ee0ac38b0f65f9757cde
+              buildVersion: 0.0.0-rc.68
+              source: https://github.com/onecx/onecx-file-storage-svc
