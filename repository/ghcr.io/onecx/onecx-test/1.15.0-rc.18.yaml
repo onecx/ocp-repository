@@ -1,0 +1,68 @@
+apiVersion: v1
+organization: onecx
+product: onecx-test
+version: 1.15.0-rc.18
+createdAt: "2026-12-18T08:00:26Z"
+revision: 387e449b83cbadfa605244aa6b3af4b140729668
+buildVersion: 1.15.0-rc.18
+helm: oci://ghcr.io/onecx/charts/onecx-test:1.15.0-rc.18
+digest: sha256:c2a1b9b472813410e8a5c63a6d5745a0d7aafd8923422364d29d454d1622e41d
+applications:
+    onecx-test-oidc:
+        helm: oci://ghcr.io/onecx/charts/onecx-test-oidc:1.9.0-rc.13
+        version: 1.9.0-rc.13
+        digest: sha256:d2266b95be433848d8582f170512fcd0cb5aa6c6b8205ef0a198f99a097e9c7c
+        images:
+            - image: ghcr.io/onecx/onecx-test-oidc:1.9.0-rc.13
+              digest: sha256:e726af485c527eac4f20e0f480ba6d5fe8110174dc4307dd4c5f5a01a254c901
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:38:11Z"
+              revision: 67b88a2c4a49dd9112adef0a0b1293bfb73239c5
+              buildVersion: 1.9.0-rc.13
+              source: https://github.com/onecx/onecx-test-oidc
+            - image: ghcr.io/onecx/onecx-test-oidc:1.9.0-rc.13-native
+              digest: sha256:84303f47ccf99991420effcc4390751e3c782690c314d27f81d3c83f4cbefeb9
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:58:52Z"
+              revision: 67b88a2c4a49dd9112adef0a0b1293bfb73239c5
+              buildVersion: 1.9.0-rc.13
+              source: https://github.com/onecx/onecx-test-oidc
+    onecx-test-operator:
+        helm: oci://ghcr.io/onecx/charts/onecx-test-operator:1.16.0-rc.13
+        version: 1.16.0-rc.13
+        digest: sha256:b517e3f80c8feaa71185113f1955226735f9083fa14e5cd8536e6715bdaa3ce2
+        images:
+            - image: ghcr.io/onecx/onecx-test-operator:1.16.0-rc.13
+              digest: sha256:7abd316ae13b487b40035724c1d66965d6e1634b584ee75336c06f390515e1a0
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:15:52Z"
+              revision: d27bbf4c18a7d23b32a03238a91e14de1763b943
+              buildVersion: 1.16.0-rc.13
+              source: https://github.com/onecx/onecx-test-operator
+            - image: ghcr.io/onecx/onecx-test-operator:1.16.0-rc.13-native
+              digest: sha256:c1a7a11d7658c669f1a3b12c69dbc1c78261a40240ca8518890599799006c7c2
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:45:35Z"
+              revision: d27bbf4c18a7d23b32a03238a91e14de1763b943
+              buildVersion: 1.16.0-rc.13
+              source: https://github.com/onecx/onecx-test-operator

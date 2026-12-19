@@ -1,0 +1,93 @@
+apiVersion: v1
+organization: onecx
+product: onecx-notification
+version: 0.0.0-rc.105
+createdAt: "2026-12-18T08:09:53Z"
+revision: ec638ae7f1cc40d19b6974e3764b50372a6915a4
+buildVersion: 0.0.0-rc.105
+helm: oci://ghcr.io/onecx/charts/onecx-notification:0.0.0-rc.105
+digest: sha256:a73a974417e7c42e1641e2bbb858a23fe6b2e6d66e75bcddb3f8f78880f96996
+applications:
+    onecx-notification-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-notification-bff:0.0.0-rc.65
+        version: 0.0.0-rc.65
+        digest: sha256:f7f2cef1c5a5e9a44a76037aff9cb1702ab7797fd6a20ae5027ca9bd6a287c46
+        images:
+            - image: ghcr.io/onecx/onecx-notification-bff:0.0.0-rc.65
+              digest: sha256:2b56cffeddd7b5ec4133f1fdac8b1d213ee33ef4ead84779786bac350c58cd0a
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:58:13Z"
+              revision: 04acc2bff87e5bf3c4b1dcd5a75245bba67fe635
+              buildVersion: 0.0.0-rc.65
+              source: https://github.com/onecx/onecx-notification-bff
+            - image: ghcr.io/onecx/onecx-notification-bff:0.0.0-rc.65-native
+              digest: sha256:9689d6e7b325816b2f17e4102341d72ee8a40624c7ae5b302331c2e4a2f43291
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T08:07:57Z"
+              revision: 04acc2bff87e5bf3c4b1dcd5a75245bba67fe635
+              buildVersion: 0.0.0-rc.65
+              source: https://github.com/onecx/onecx-notification-bff
+    onecx-notification-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-notification-svc:0.0.0-rc.66
+        version: 0.0.0-rc.66
+        digest: sha256:5756839c411adef44f6739847da1b0c0e6f8ce681c91b26d1b95a3164828ce3a
+        images:
+            - image: ghcr.io/onecx/onecx-notification-svc:0.0.0-rc.66
+              digest: sha256:9a3c46e2dc5f9ce4df3c79c2a422fa24551cffc8f660ffdef0ae304aafe8acb3
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:41:51Z"
+              revision: 2cbc3330677460c8ca45272ebba93597d34ef625
+              buildVersion: 0.0.0-rc.66
+              source: https://github.com/onecx/onecx-notification-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-notification-svc:0.0.0-rc.66-native
+              digest: sha256:55e184c6ee93dce0ca2dffebf0d4e5a378a9ba9d2b31b71eb58e61a5b72d1d7d
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-18T08:00:21Z"
+              revision: 2cbc3330677460c8ca45272ebba93597d34ef625
+              buildVersion: 0.0.0-rc.66
+              source: https://github.com/onecx/onecx-notification-svc
+    onecx-notification-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-notification-ui:0.1.0-rc.37
+        version: 0.1.0-rc.37
+        digest: sha256:155eced1a5828a731acc68e1017b868d2e52fbb4686ba2194175473de104f644
+        images:
+            - image: ghcr.io/onecx/onecx-notification-ui:0.1.0-rc.37
+              digest: sha256:8fda52a921bf5bc4fd28ecff9a3c1f4843e3b00f2cdba561117557dc58501e98
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-16T06:43:05Z"
+              revision: 6e36cb2ec102bdac63405efa0fa22765660913ab
+              buildVersion: 0.1.0-rc.37
+              source: https://github.com/onecx/onecx-notification-ui

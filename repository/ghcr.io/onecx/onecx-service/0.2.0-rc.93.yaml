@@ -1,0 +1,85 @@
+apiVersion: v1
+organization: onecx
+product: onecx-service
+version: 0.2.0-rc.93
+createdAt: "2026-12-18T07:58:02Z"
+revision: 7b52510801e23d2bb7be59526a3f564f426ff932
+buildVersion: 0.2.0-rc.93
+helm: oci://ghcr.io/onecx/charts/onecx-service:0.2.0-rc.93
+digest: sha256:3aff49a1aaa85d2b368f81fa5f857b4548982de086c8f36fab41c9d596f3437d
+applications:
+    onecx-service-auth-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-service-auth-bff:0.2.0-rc.38
+        version: 0.2.0-rc.38
+        digest: sha256:943336241e272ce8aff49c11668659a3d36a108d5e62e903aa5f907bb1ac7519
+        images:
+            - image: ghcr.io/onecx/onecx-service-auth-bff:0.2.0-rc.38
+              digest: sha256:334f2f4123073f02edb90cddf6800b8c53145509a52cd3a7d626a5c64e8e8835
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:18:03Z"
+              revision: 05779ca362a07fb4c6fadaf76812683f5f983398
+              buildVersion: 0.2.0-rc.38
+              source: https://github.com/onecx/onecx-service-auth-bff
+            - image: ghcr.io/onecx/onecx-service-auth-bff:0.2.0-rc.38-native
+              digest: sha256:c782ef5970d4b06ca03294f8a44d002d317424e9e2b23205190ed596d83b2142
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-18T07:52:07Z"
+              revision: 05779ca362a07fb4c6fadaf76812683f5f983398
+              buildVersion: 0.2.0-rc.38
+              source: https://github.com/onecx/onecx-service-auth-bff
+    onecx-service-auth-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-service-auth-ui:0.2.0-rc.28
+        version: 0.2.0-rc.28
+        digest: sha256:9824a3412470f4393e4f2ecbe42c712520ab9dbf9d2043a81949414bcc2c8fb1
+        images:
+            - image: ghcr.io/onecx/onecx-service-auth-ui:0.2.0-rc.28
+              digest: sha256:53bb4469b6518ef15cd6a5903adba9d5e7fdfea820c9f33234fefb8e6c8af0ce
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-15T06:17:43Z"
+              revision: 58f73c61cc45482dac5b054d55b237404a8f1075
+              buildVersion: 0.2.0-rc.28
+              source: https://github.com/onecx/onecx-service-auth-ui
+    onecx-service-redirect:
+        helm: oci://ghcr.io/onecx/charts/onecx-service-redirect:1.4.0-rc.37
+        version: 1.4.0-rc.37
+        digest: sha256:640b416f66774f471584d5308e9a48c8fb9d84b3a4b6d7937aa5a456d6853f7d
+        images:
+            - image: ghcr.io/onecx/onecx-service-redirect:1.4.0-rc.37
+              digest: sha256:28538e7a1db3bcfadeca31e186c8f847c41dfd494f55b2f24bcc2f04c0a097a7
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:25:20Z"
+              revision: 2972f022f057ef758b59b06f948eeccfd610b223
+              buildVersion: 1.4.0-rc.37
+              source: https://github.com/onecx/onecx-service-redirect
+            - image: ghcr.io/onecx/onecx-service-redirect:1.4.0-rc.37-native
+              digest: sha256:171c1c9aeaaa41584217aa30a5ef953527bad2fdb9eb7d058656abb74a757e31
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:49:12Z"
+              revision: 2972f022f057ef758b59b06f948eeccfd610b223
+              buildVersion: 1.4.0-rc.37
+              source: https://github.com/onecx/onecx-service-redirect

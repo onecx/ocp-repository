@@ -1,0 +1,122 @@
+apiVersion: v1
+organization: onecx
+product: onecx-permission
+version: 1.16.0-rc.32
+createdAt: "2026-12-18T07:52:25Z"
+revision: 627d331c40f5b4e11b1260b2807a1dea5c268c11
+buildVersion: 1.16.0-rc.32
+helm: oci://ghcr.io/onecx/charts/onecx-permission:1.16.0-rc.32
+digest: sha256:980910091cfaf127c464f4ca42442cb69d2492b474da8b730b6e505719ffc901
+applications:
+    onecx-permission-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-permission-bff:1.14.0-rc.13
+        version: 1.14.0-rc.13
+        digest: sha256:fb5f22d8f6ba1136e38268a2bd189ebe948da3ee4037da1aae9ca60bd6b66020
+        images:
+            - image: ghcr.io/onecx/onecx-permission-bff:1.14.0-rc.13-native
+              digest: sha256:54f0c82d27322a02dc85af0cabe48ff3467e92a5f360f8a7d988a5ae084d8b37
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:26:19Z"
+              revision: f275e542b5d229039f26c98972154833bcfeb37c
+              buildVersion: 1.14.0-rc.13
+              source: https://github.com/onecx/onecx-permission-bff
+            - image: ghcr.io/onecx/onecx-permission-bff:1.14.0-rc.13
+              digest: sha256:81737042841c1ed7dd53cce1f584db32f6c4394a27bdf3ca6f91a19ea66f3ea8
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:05:35Z"
+              revision: f275e542b5d229039f26c98972154833bcfeb37c
+              buildVersion: 1.14.0-rc.13
+              source: https://github.com/onecx/onecx-permission-bff
+    onecx-permission-operator:
+        helm: oci://ghcr.io/onecx/charts/onecx-permission-operator:1.12.0-rc.14
+        version: 1.12.0-rc.14
+        digest: sha256:2881d0442297d9bc4efa67e611c3612ce51b16fd09556799d01c75bbd27b6086
+        images:
+            - image: ghcr.io/onecx/onecx-permission-operator:1.12.0-rc.14-native
+              digest: sha256:74f289900cdb8d934699a3a77d0679c2f4d8bf05447fac9283968e30d5594a8f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-18T07:25:28Z"
+              revision: 12ecf02facbad62db6139fe1aeeafef62d005b5f
+              buildVersion: 1.12.0-rc.14
+              source: https://github.com/onecx/onecx-permission-operator
+            - image: ghcr.io/onecx/onecx-permission-operator:1.12.0-rc.14
+              digest: sha256:81485cf2a294b4b74fd5a53b7db940e8bbad8e1f86ccb40773cb1a463ee1c54a
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:01:36Z"
+              revision: 12ecf02facbad62db6139fe1aeeafef62d005b5f
+              buildVersion: 1.12.0-rc.14
+              source: https://github.com/onecx/onecx-permission-operator
+    onecx-permission-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-permission-svc:1.14.0-rc.13
+        version: 1.14.0-rc.13
+        digest: sha256:ed43a5e37b5e91aef7d3d5b27cb407682be11628fbef37a1f14378c525322934
+        images:
+            - image: ghcr.io/onecx/onecx-permission-svc:1.14.0-rc.13
+              digest: sha256:862b4104e61d7f2734a3238336e5a9804c350fd71f7d8b0ecfdc4e73b65f0c8e
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-14T09:35:44Z"
+              revision: c59a344a9cede2a55f6c98bd4a14128e00fcde10
+              buildVersion: 1.14.0-rc.13
+              source: https://github.com/onecx/onecx-permission-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-permission-svc:1.14.0-rc.13-native
+              digest: sha256:8e20e156ec5c099d0bf06da5e89576e6ce5542aa1a299674b161acf5402bdd2a
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-14T09:45:59Z"
+              revision: c59a344a9cede2a55f6c98bd4a14128e00fcde10
+              buildVersion: 1.14.0-rc.13
+              source: https://github.com/onecx/onecx-permission-svc
+    onecx-permission-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-permission-ui:1.14.0-rc.6
+        version: 1.14.0-rc.6
+        digest: sha256:3517d45e0f7d9467eaf28fc38651bb021328736adcedfd1d2bf479db6d2eb98e
+        images:
+            - image: ghcr.io/onecx/onecx-permission-ui:1.14.0-rc.6
+              digest: sha256:1624d159d78cad5c5a7467ef4c9674315ec4db4d0ac4c4cd244df64fd52f877e
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-15T06:17:31Z"
+              revision: 2a30b4c95945b58cf77fd0fac19b4524df738866
+              buildVersion: 1.14.0-rc.6
+              source: https://github.com/onecx/onecx-permission-ui
