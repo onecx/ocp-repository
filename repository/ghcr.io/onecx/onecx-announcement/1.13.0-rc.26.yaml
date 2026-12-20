@@ -1,0 +1,93 @@
+apiVersion: v1
+organization: onecx
+product: onecx-announcement
+version: 1.13.0-rc.26
+createdAt: "2026-12-19T16:51:49Z"
+revision: ce7ad8520a524bdbee9f1341dc023dfa312be60f
+buildVersion: 1.13.0-rc.26
+helm: oci://ghcr.io/onecx/charts/onecx-announcement:1.13.0-rc.26
+digest: sha256:629aa3da1be1b16739928407b66db4261190ec1226262708a742fb7b9bc6df82
+applications:
+    onecx-announcement-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-announcement-bff:1.13.0-rc.14
+        version: 1.13.0-rc.14
+        digest: sha256:24ce269a444674b2fd2e6a5d0aade2ef06d3b294db928cc2e280c6a148c59dd0
+        images:
+            - image: ghcr.io/onecx/onecx-announcement-bff:1.13.0-rc.14
+              digest: sha256:55c06f8304d77679f7296ff720e00eee1fc9877fcf5d1f2ad9dc3c87f402a5e3
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T12:14:54Z"
+              revision: 4e83b8c391ec2801f488ba7bc9d9687bee8a0396
+              buildVersion: 1.13.0-rc.14
+              source: https://github.com/onecx/onecx-announcement-bff
+            - image: ghcr.io/onecx/onecx-announcement-bff:1.13.0-rc.14-native
+              digest: sha256:d9ee1f6d25452e6852a3f8b24e3d704ae194d4f7240499d360424c1c4c281523
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-19T12:43:37Z"
+              revision: 4e83b8c391ec2801f488ba7bc9d9687bee8a0396
+              buildVersion: 1.13.0-rc.14
+              source: https://github.com/onecx/onecx-announcement-bff
+    onecx-announcement-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-announcement-svc:1.13.0-rc.14
+        version: 1.13.0-rc.14
+        digest: sha256:6f18b356d16b61b9cd4fb53e1000b4290c9a859acd8b0f09da5334401764de61
+        images:
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+            - image: ghcr.io/onecx/onecx-announcement-svc:1.13.0-rc.14
+              digest: sha256:a25ceb05ec138112c57a27c56434b8c3c2e06164a9b5eb37d6026edf7ed3f7f9
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T16:39:59Z"
+              revision: 18947b5d97e2f1b958561bc884dc96d9c7ecca0b
+              buildVersion: 1.13.0-rc.14
+              source: https://github.com/onecx/onecx-announcement-svc
+            - image: ghcr.io/onecx/onecx-announcement-svc:1.13.0-rc.14-native
+              digest: sha256:d48a44ac484a06316f86f6e97fdc304940108c2c05bd78c68414e13151b68a04
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T16:50:10Z"
+              revision: 18947b5d97e2f1b958561bc884dc96d9c7ecca0b
+              buildVersion: 1.13.0-rc.14
+              source: https://github.com/onecx/onecx-announcement-svc
+    onecx-announcement-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-announcement-ui:1.13.0-rc.7
+        version: 1.13.0-rc.7
+        digest: sha256:b8bb1f3f88000680bb45fa04117520e4b76b4d2b419aefd829586edcaf9a28a5
+        images:
+            - image: ghcr.io/onecx/onecx-announcement-ui:1.13.0-rc.7
+              digest: sha256:0f332a5d9c3ba3ae1d22e1c8a6b45f292c58f743e1684b6d17b46d6faa6f4f87
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-16T06:45:00Z"
+              revision: 0631b84a3dac4f768c9225189807ad1ceec41d9e
+              buildVersion: 1.13.0-rc.7
+              source: https://github.com/onecx/onecx-announcement-ui

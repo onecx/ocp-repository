@@ -1,0 +1,122 @@
+apiVersion: v1
+organization: onecx
+product: onecx-parameter
+version: 1.12.0-rc.36
+createdAt: "2026-12-19T12:58:36Z"
+revision: b59b49625f2201757f5be16b2a2a35f872f5d63e
+buildVersion: 1.12.0-rc.36
+helm: oci://ghcr.io/onecx/charts/onecx-parameter:1.12.0-rc.36
+digest: sha256:f78591dc007bedb0e97b9a5404fe771c9c1b3f7a5d21c8d2e1ecc37aa7223e19
+applications:
+    onecx-parameter-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-parameter-bff:1.8.0-rc.14
+        version: 1.8.0-rc.14
+        digest: sha256:0392169acab228b64be3c166221f63e739f398f1ac8a444b11c73173e2a30a4a
+        images:
+            - image: ghcr.io/onecx/onecx-parameter-bff:1.8.0-rc.14
+              digest: sha256:736545c8ae5e9347198ec53e0268523b79a74fc05ae13276e58f65e5bae202a8
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T12:20:32Z"
+              revision: e07bcea01cc68b6b4b99951c81c5c45105ec1bb5
+              buildVersion: 1.8.0-rc.14
+              source: https://github.com/onecx/onecx-parameter-bff
+            - image: ghcr.io/onecx/onecx-parameter-bff:1.8.0-rc.14-native
+              digest: sha256:08f7bf4073e563fce864950be1ed4cdda74c62a1a69bb051628908003ef48978
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T12:50:48Z"
+              revision: e07bcea01cc68b6b4b99951c81c5c45105ec1bb5
+              buildVersion: 1.8.0-rc.14
+              source: https://github.com/onecx/onecx-parameter-bff
+    onecx-parameter-operator:
+        helm: oci://ghcr.io/onecx/charts/onecx-parameter-operator:1.9.0-rc.13
+        version: 1.9.0-rc.13
+        digest: sha256:aedb8d02a4d067566de2117b914d9954f94b0c0bc779f30384b9a16b0a5eecdb
+        images:
+            - image: ghcr.io/onecx/onecx-parameter-operator:1.9.0-rc.13
+              digest: sha256:6020ec3e3dde31d235ae5cdc6e1a2a94c0463ce43f10e5821acc93b55018a9c7
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T09:28:37Z"
+              revision: 8841d2767637ce473d417721bceb18e6afa43dd4
+              buildVersion: 1.9.0-rc.13
+              source: https://github.com/onecx/onecx-parameter-operator
+            - image: ghcr.io/onecx/onecx-parameter-operator:1.9.0-rc.13-native
+              digest: sha256:9854eee1456b3f224171cffcaa48f71ce963bc92208302e48b84454e942fc2b5
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T09:36:41Z"
+              revision: 8841d2767637ce473d417721bceb18e6afa43dd4
+              buildVersion: 1.9.0-rc.13
+              source: https://github.com/onecx/onecx-parameter-operator
+    onecx-parameter-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-parameter-svc:1.9.0-rc.14
+        version: 1.9.0-rc.14
+        digest: sha256:596566764235d7f863675f9559752707b967fc2978df775a572ad64898e01c4a
+        images:
+            - image: ghcr.io/onecx/onecx-parameter-svc:1.9.0-rc.14-native
+              digest: sha256:3a6b5dd2143b0a558caf761464f58cc83c6acae9e5c03305a58279b7a6d8c3b2
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T12:35:05Z"
+              revision: 383023ccbb0674cda182a1e17bf1707352fa1a40
+              buildVersion: 1.9.0-rc.14
+              source: https://github.com/onecx/onecx-parameter-svc
+            - image: ghcr.io/onecx/onecx-parameter-svc:1.9.0-rc.14
+              digest: sha256:e0c77e4489152009c4d614011f63ccbb9a2b903e1e560fb269f24bcde923a058
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T12:02:49Z"
+              revision: 383023ccbb0674cda182a1e17bf1707352fa1a40
+              buildVersion: 1.9.0-rc.14
+              source: https://github.com/onecx/onecx-parameter-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers
+    onecx-parameter-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-parameter-ui:1.10.0-rc.8
+        version: 1.10.0-rc.8
+        digest: sha256:0e8fadde72649a09dff4f624c3559b11c85d0275ac40616ac123cd4cd36c7a1f
+        images:
+            - image: ghcr.io/onecx/onecx-parameter-ui:1.10.0-rc.8
+              digest: sha256:c91c8816f1b4adcfee79c2977539681ae877cda36123c0df5b389871f087ed9b
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-16T06:53:25Z"
+              revision: e90292a73b89043df62d21c97d3ac69d8983e5dd
+              buildVersion: 1.10.0-rc.8
+              source: https://github.com/onecx/onecx-parameter-ui

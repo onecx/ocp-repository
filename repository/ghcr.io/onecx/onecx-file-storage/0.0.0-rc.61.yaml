@@ -1,0 +1,47 @@
+apiVersion: v1
+organization: onecx
+product: onecx-file-storage
+version: 0.0.0-rc.61
+createdAt: "2026-12-19T13:08:30Z"
+revision: bf738bd057706d37dffd9cdb02496c9e76d597c3
+buildVersion: 0.0.0-rc.61
+helm: oci://ghcr.io/onecx/charts/onecx-file-storage:0.0.0-rc.61
+digest: sha256:751825359257a1ea1edcb9bd65f44ff148d8360f686df245fbc9a904719c5670
+applications:
+    onecx-file-storage-svc:
+        helm: oci://ghcr.io/onecx/charts/onecx-file-storage-svc:0.0.0-rc.70
+        version: 0.0.0-rc.70
+        digest: sha256:d7a7bcbe6618a408da4c6574c3a0f0ae029e39c8244b0e437869d3f37340cf5b
+        images:
+            - image: ghcr.io/onecx/onecx-file-storage-svc:0.0.0-rc.70-native
+              digest: sha256:13a0064034752354c60f7dd46e289b3d748fa783c71fd5aa8c1b8a4f842e0cbf
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T13:07:00Z"
+              revision: 49c79fb7a57908859c23b67090cc8d632636e4fe
+              buildVersion: 0.0.0-rc.70
+              source: https://github.com/onecx/onecx-file-storage-svc
+            - image: ghcr.io/onecx/onecx-file-storage-svc:0.0.0-rc.70
+              digest: sha256:856148598f39434c3943170d3a2172143e7b2c42a0c4a2da7f489fe6a0085740
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T12:52:35Z"
+              revision: 49c79fb7a57908859c23b67090cc8d632636e4fe
+              buildVersion: 0.0.0-rc.70
+              source: https://github.com/onecx/onecx-file-storage-svc
+            - image: ghcr.io/onecx/onecx-db-check:1.1.0-native
+              digest: sha256:b4bce22705370e07c5e87f8b6faced23106020d949a185843843f40316a0705f
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: initContainers

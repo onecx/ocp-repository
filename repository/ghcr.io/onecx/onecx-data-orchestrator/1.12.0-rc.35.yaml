@@ -1,0 +1,85 @@
+apiVersion: v1
+organization: onecx
+product: onecx-data-orchestrator
+version: 1.12.0-rc.35
+createdAt: "2026-12-19T13:02:03Z"
+revision: 931f6e3e0d3043ec2f814894bb0f1d803f6e6fc1
+buildVersion: 1.12.0-rc.35
+helm: oci://ghcr.io/onecx/charts/onecx-data-orchestrator:1.12.0-rc.35
+digest: sha256:a8226c90e39fbba6f80f6e52da754bb59b0c0bb4236e8de42fae72f7466e6a0f
+applications:
+    onecx-data-orchestrator-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-data-orchestrator-bff:1.10.0-rc.13
+        version: 1.10.0-rc.13
+        digest: sha256:4c6a674ce2f7ec3bbab50d3965a380528f7872d07abe5391123ebf44c21b0315
+        images:
+            - image: ghcr.io/onecx/onecx-data-orchestrator-bff:1.10.0-rc.13-native
+              digest: sha256:d02663df3a3292a84c7fbfe8722797cc84656b79eada5279d2cb9f0c17202839
+              type: native
+              kind: Deployment
+              architecture:
+                - arm64
+                - amd64
+              key: containers
+              createdAt: "2026-12-18T08:02:37Z"
+              revision: d0db4bfcb9205a7769ca4c68c908855d0e15318e
+              buildVersion: 1.10.0-rc.13
+              source: https://github.com/onecx/onecx-data-orchestrator-bff
+            - image: ghcr.io/onecx/onecx-data-orchestrator-bff:1.10.0-rc.13
+              digest: sha256:91e3e6812a28f1ed9caca9797be2a8bcf5c6210ca70ea6047945f83f8ac1f9f2
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-18T07:40:23Z"
+              revision: d0db4bfcb9205a7769ca4c68c908855d0e15318e
+              buildVersion: 1.10.0-rc.13
+              source: https://github.com/onecx/onecx-data-orchestrator-bff
+    onecx-data-orchestrator-operator:
+        helm: oci://ghcr.io/onecx/charts/onecx-data-orchestrator-operator:1.12.0-rc.14
+        version: 1.12.0-rc.14
+        digest: sha256:ea1dce64aa857a7af237d2037bf84de08ad395e537fdecb5b59af8f5af30e0a7
+        images:
+            - image: ghcr.io/onecx/onecx-data-orchestrator-operator:1.12.0-rc.14-native
+              digest: sha256:625deb1e789688c940868ce5b741d8e0ccacf4f17f09d6e553fbefa6edcfc01c
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T12:54:38Z"
+              revision: 337617cb0745faaabc0653db54cdd28cdac42a68
+              buildVersion: 1.12.0-rc.14
+              source: https://github.com/onecx/onecx-data-orchestrator-operator
+            - image: ghcr.io/onecx/onecx-data-orchestrator-operator:1.12.0-rc.14
+              digest: sha256:f54d34d53db1aa7aeafa9eaf9a4f642004d2fc8b1a861e3eef17d6e51b709699
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T12:35:14Z"
+              revision: 337617cb0745faaabc0653db54cdd28cdac42a68
+              buildVersion: 1.12.0-rc.14
+              source: https://github.com/onecx/onecx-data-orchestrator-operator
+    onecx-data-orchestrator-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-data-orchestrator-ui:1.8.0-rc.14
+        version: 1.8.0-rc.14
+        digest: sha256:d3375cfb1ad270b82e1e5928cbbcc25f8c46a8d121feba289635e2908c9dc3a8
+        images:
+            - image: ghcr.io/onecx/onecx-data-orchestrator-ui:1.8.0-rc.14
+              digest: sha256:271bfaa7b5aeabfe54129dc4b52ad5c813b37d18a1c3a5152a3408967c7b9716
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-15T06:17:27Z"
+              revision: aa25093365547a8d6080243a3a5e79db1e10e59c
+              buildVersion: 1.8.0-rc.14
+              source: https://github.com/onecx/onecx-data-orchestrator-ui
