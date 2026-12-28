@@ -1,0 +1,56 @@
+apiVersion: v1
+organization: onecx
+product: onecx-shell
+version: 3.11.0-rc.110
+createdAt: "2026-12-27T15:20:24Z"
+revision: b77869f96947b04b43d36b4e274fcec801718fd1
+buildVersion: 3.11.0-rc.110
+helm: oci://ghcr.io/onecx/charts/onecx-shell:3.11.0-rc.110
+digest: sha256:426c466bff5803c6b4a1276a146a4a53ff63c959e5117a9b5f1384a0008f8de3
+applications:
+    onecx-shell-bff:
+        helm: oci://ghcr.io/onecx/charts/onecx-shell-bff:1.19.0-rc.11
+        version: 1.19.0-rc.11
+        digest: sha256:ef01b69747e5fa2a63edc44b571f95926adc2694c63254aaba79f6eebb2b0da3
+        images:
+            - image: ghcr.io/onecx/onecx-shell-bff:1.19.0-rc.11
+              digest: sha256:9091cc2793ac2c479128e25ec18f3fddc52c5f2f6c4910770bb5db04129948fc
+              type: jvm
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T12:52:23Z"
+              revision: d2b1c9f5f3070026005a2906b60a7940fc661f11
+              buildVersion: 1.19.0-rc.11
+              source: https://github.com/onecx/onecx-shell-bff
+            - image: ghcr.io/onecx/onecx-shell-bff:1.19.0-rc.11-native
+              digest: sha256:042faa8aa3ce60cf7727fc915ca00a2f47e3a74130fb1cb22ff6fb1797082f77
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-19T13:04:27Z"
+              revision: d2b1c9f5f3070026005a2906b60a7940fc661f11
+              buildVersion: 1.19.0-rc.11
+              source: https://github.com/onecx/onecx-shell-bff
+    onecx-shell-ui:
+        helm: oci://ghcr.io/onecx/charts/onecx-shell-ui:3.13.0-rc.104
+        version: 3.13.0-rc.104
+        digest: sha256:2574843ea36bb3ff15bac4020f2e5799ff26548c74f0794c4cdddb5741f6197b
+        images:
+            - image: ghcr.io/onecx/onecx-shell-ui:3.13.0-rc.104
+              digest: sha256:68a2c38f03d1cf72fcd8dc984a6c5bd1167f4e97b9720d0cfba75ce57130dd92
+              type: native
+              kind: Deployment
+              architecture:
+                - amd64
+                - arm64
+              key: containers
+              createdAt: "2026-12-27T15:18:31Z"
+              revision: ba1ce05f2083fd5aa47ee0bf41fb3f92cfafbd66
+              buildVersion: 3.13.0-rc.104
+              source: https://github.com/onecx/onecx-shell-ui
